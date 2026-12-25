@@ -1,0 +1,4 @@
+original build OK; cases = 252
+src build OK; cases = 252
+PASS 252/252: 168 ProcessUser + CalculateDiscount, 84 GenerateReport
+Output normalized only for HH:MM:SS; .NET 10 temporary builds. Delivered sources: net8.0

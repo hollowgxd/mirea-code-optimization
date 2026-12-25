@@ -1,0 +1,4 @@
+optimized.py:5  296 B  2 blocks
+optimized.py:22  240 B  2 blocks
+optimized.py:11  32 B  1 blocks
+optimized.py:9  32 B  1 blocks

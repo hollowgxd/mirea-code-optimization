@@ -1,0 +1,20 @@
+         1355653 function calls in 0.275 seconds
+
+   Ordered by: internal time
+   List reduced from 18 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.189    0.189    0.274    0.274 original.py:6(count_substrings)
+  1352395    0.085    0.000    0.085    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 original.py:22(unique_intersection)
+      320    0.000    0.000    0.000    0.000 random.py:291(randrange)
+      320    0.000    0.000    0.000    0.000 random.py:242(_randbelow_with_getrandbits)
+      320    0.000    0.000    0.001    0.000 random.py:332(randint)
+        2    0.000    0.000    0.000    0.000 random.py:454(choices)
+        1    0.000    0.000    0.001    0.001 original.py:41(generate_data)
+      960    0.000    0.000    0.000    0.000 {built-in method _operator.index}
+      320    0.000    0.000    0.000    0.000 {method 'bit_length' of 'int' objects}
+      339    0.000    0.000    0.000    0.000 {method 'getrandbits' of '_random.Random' objects}
+      320    0.000    0.000    0.000    0.000 {method 'random' of '_random.Random' objects}
+
+

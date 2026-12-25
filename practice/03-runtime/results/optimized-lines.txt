@@ -1,0 +1,83 @@
+Timer unit: 1e-06 s
+
+Total time: 0.00126347 s
+File: optimized.py
+Function: count_substrings at line 7
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+     7                                           def count_substrings(s1: str, s2: str, min_len: int = 3) -> int:
+     8                                               # При неположительном пороге исходник учитывает и пустой срез,
+     9                                               # но только если внешний цикл по s1 выполнен хотя бы один раз.
+    10         1          1.4      1.4      0.1      empty = int(bool(s1) and min_len <= 0)
+    11         1          1.1      1.1      0.1      threshold = max(min_len, 1)
+    12         1          1.0      1.0      0.1      if min(len(s1), len(s2)) < threshold:
+    13                                                   return empty
+    14                                               # Для каждого состояния храним переходы, суффиксную ссылку и
+    15                                               # максимальную длину строки. Автомат строится по первой строке.
+    16         1          0.5      0.5      0.0      edges, link, length = [{}], [-1], [0]
+    17         1          0.3      0.3      0.0      last = 0
+    18       121         27.7      0.2      2.2      for ch in s1:
+    19       120         29.4      0.2      2.3          cur = len(edges)
+    20       120         31.1      0.3      2.5          edges.append({})
+    21       120         31.0      0.3      2.5          length.append(length[last] + 1)
+    22       120         29.6      0.2      2.3          link.append(0)
+    23       120         25.3      0.2      2.0          p = last
+    24       358         93.5      0.3      7.4          while p >= 0 and ch not in edges[p]:
+    25       238         65.7      0.3      5.2              edges[p][ch] = cur
+    26       238         54.0      0.2      4.3              p = link[p]
+    27       120         26.5      0.2      2.1          if p >= 0:
+    28        85         21.9      0.3      1.7              q = edges[p][ch]
+    29        85         21.8      0.3      1.7              if length[p] + 1 == length[q]:
+    30        50         11.4      0.2      0.9                  link[cur] = q
+    31                                                       else:
+    32        35          8.6      0.2      0.7                  clone = len(edges)
+    33        35         13.5      0.4      1.1                  edges.append(edges[q].copy())
+    34        35         19.3      0.6      1.5                  length.append(length[p] + 1)
+    35        35          8.6      0.2      0.7                  link.append(link[q])
+    36        70         19.0      0.3      1.5                  while p >= 0 and edges[p].get(ch) == q:
+    37        35          9.2      0.3      0.7                      edges[p][ch] = clone
+    38        35          7.7      0.2      0.6                      p = link[p]
+    39        35          8.8      0.3      0.7                  link[cur] = link[q] = clone
+    40       120         27.5      0.2      2.2          last = cur
+    41                                               # Максимальная совпавшая длина в каждом состоянии.
+    42         1          0.9      0.9      0.1      best = [0] * len(edges)
+    43         1          0.3      0.3      0.0      state = size = 0
+    44       121         26.2      0.2      2.1      for ch in s2:
+    45       235         58.1      0.2      4.6          while state and ch not in edges[state]:
+    46       115         34.4      0.3      2.7              state = link[state]
+    47       115         24.8      0.2      2.0              size = length[state]
+    48       120         28.1      0.2      2.2          if ch in edges[state]:
+    49       116         27.5      0.2      2.2              state = edges[state][ch]
+    50       116         26.0      0.2      2.1              size += 1
+    51       116         45.1      0.4      3.6              best[state] = max(best[state], size)
+    52                                                   else:
+    53         4          0.9      0.2      0.1              state = size = 0
+    54                                               # Корзины по длине не требуют сравнивающей сортировки.
+    55         1          5.8      5.8      0.5      buckets = [[] for _ in range(len(s1) + 1)]
+    56       156         33.3      0.2      2.6      for v in range(1, len(edges)):
+    57       155         39.1      0.3      3.1          buckets[length[v]].append(v)
+    58         1          0.2      0.2      0.0      total = empty
+    59       122         27.5      0.2      2.2      for bucket in reversed(buckets):
+    60       276         65.8      0.2      5.2          for v in bucket:
+    61       155         33.4      0.2      2.6              parent = link[v]
+    62       155         80.7      0.5      6.4              best[parent] = max(best[parent], min(length[parent], best[v]))
+    63       155         51.9      0.3      4.1              lower = max(length[parent] + 1, threshold)
+    64       155         55.3      0.4      4.4              total += max(0, best[v] - lower + 1)
+    65         1          2.9      2.9      0.2      return total
+
+Total time: 7.7967e-05 s
+File: optimized.py
+Function: unique_intersection at line 68
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    68                                           def unique_intersection(a: list[int], b: list[int]) -> list[int]:
+    69         1          4.8      4.8      6.2      remaining = set(b)
+    70         1          0.3      0.3      0.4      result = []
+    71       121         28.4      0.2     36.4      for value in a:
+    72       120         28.4      0.2     36.4          if value in remaining:
+    73        29          7.5      0.3      9.6              result.append(value)
+    74        29          7.9      0.3     10.1              remaining.remove(value)
+    75         1          0.7      0.7      0.9      return result
+
